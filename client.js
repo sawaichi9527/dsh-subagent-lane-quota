@@ -166,7 +166,7 @@ window.__ModuleLoader__.load({
 .dsh-lq-pill.warn { color:var(--dsw-alias-state-error-primary); border-color:var(--dsw-alias-state-error-primary); }
 .dsh-lq-group { border:1px solid var(--dsw-alias-border-l2); border-radius:8px; padding:12px; background:var(--dsw-alias-bg-layer-2); display:flex; flex-direction:column; gap:10px; }
 .dsh-lq-group-title { margin:0; font-size:12px; font-weight:600; color:var(--dsw-alias-label-secondary); letter-spacing:.02em; }
-.dsh-lq-row { display:grid; grid-template-columns: minmax(160px,1fr) minmax(120px,180px) minmax(200px,1.4fr); gap:10px; align-items:center; }
+.dsh-lq-row { display:grid; grid-template-columns: minmax(160px,1fr) minmax(200px,320px) minmax(200px,1.3fr); gap:10px; align-items:center; }
 .dsh-lq-row.single { grid-template-columns: minmax(160px,1fr) minmax(200px,1.4fr); }
 .dsh-lq-label { font-weight:500; }
 .dsh-lq-hint { color:var(--dsw-alias-label-tertiary); font-size:12px; }
@@ -223,6 +223,7 @@ window.__ModuleLoader__.load({
             min: field.min,
             step: 1,
             value: value === undefined ? '' : String(value),
+            title: value === undefined ? undefined : String(value),
             disabled,
             'aria-invalid': invalid ? 'true' : 'false',
             onChange: (event) => onChange(event.target.value),
