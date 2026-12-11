@@ -56,7 +56,7 @@ check('plugin inject declares slots and locale', JSON.stringify(plugin.inject) =
 plugin.apply(ctx)
 
 check('locale dictionary registered', calls.localeRegister.length === 1 && calls.localeRegister[0][0] === 'dsh-subagent-lane-quota-card', JSON.stringify(calls.localeRegister.map(c => c[0])))
-check('locale dictionary has zh and en keys', ['en', 'zh'].every(key => calls.localeRegister[0][1].includes(key)), calls.localeRegister[0][1].join(','))
+check('locale dictionary has en, zh and zh-TW keys', ['en', 'zh', 'zh-TW'].every(key => calls.localeRegister[0][1].includes(key)), calls.localeRegister[0][1].join(','))
 check('locale bound', calls.localeBind[0] === 'dsh-subagent-lane-quota-card', calls.localeBind.join(','))
 check('configForms injected', calls.inject.length === 1 && calls.inject[0].join(',') === 'configForms', JSON.stringify(calls.inject))
 check('config form requested for package namespace', calls.formsGet[0] === 'dsh-subagent-lane-quota', calls.formsGet.join(','))

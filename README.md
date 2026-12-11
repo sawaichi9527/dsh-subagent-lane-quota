@@ -79,6 +79,18 @@ Unknown lanes (e.g. a cloud provider/model) are **unrestricted**: the plugin onl
 - The settings card needs the host's `configForms` service; without it the card is read-only and the
   quota logic still works.
 
+## Languages
+
+The bundle ships display metadata, the plugin detail document, and the settings-card copy in three languages, aligned with the DSH language setting:
+
+| Language | Locale id | Files |
+|---|---|---|
+| English | `en` | `locale/en.json`, `docs/DETAIL.md` |
+| Simplified Chinese | `zh` | `locale/zh.json`, `docs/DETAIL.zh.md` |
+| Traditional Chinese | `zh-TW` | `locale/zh-TW.json`, `docs/DETAIL.zh-TW.md` |
+
+Any other language falls back to English through the locale chain (`zh-TW` → `zh` → `en`); language packs that add their own ids (for example the `dsh-locale-multilingual` bundle) are honoured by the same chain.
+
 ## Development
 
 ```
