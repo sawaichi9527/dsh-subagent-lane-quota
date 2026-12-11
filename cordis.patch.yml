@@ -1,0 +1,27 @@
+# dsh-subagent-lane-quota bundle patch.
+#
+# 1. 插入外掛列（行 id / name 必須等於包名：宿主以包名判定 bundle 歸屬，
+#    並以該名作為設定命名空間）。
+# 2. 覆寫內建 subagent 的總數安全網：三條 lane 最壞總和 = 3 + 1 + 1 = 5；
+#    maxDepth 維持 1（隊員不能再衍伸）。
+# 3. 開啟子代理模型選擇並授權三條 lane 的 route（gufo-35b / gufo-27b / aeon）。
+#    policy 在 session 建立時取樣，**需開新 session** 才生效。
+- insert:
+    - id: dsh-subagent-lane-quota
+      name: dsh-subagent-lane-quota
+
+- id: subagent
+  config:
+    maxActiveSubagents: 5
+    maxDepth: 1
+
+- id: subagent-model-selection-settings
+  config:
+    enabled: true
+    allowedModels:
+      - provider: gorgon-halo-litellm
+        model: gufo-35b
+      - provider: gorgon-halo-litellm
+        model: gufo-27b
+      - provider: gorgon-halo-litellm
+        model: aeon

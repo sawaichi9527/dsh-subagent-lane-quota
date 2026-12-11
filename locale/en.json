@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Local compute lane quotas",
+    "description": "Caps concurrent subagents per model lane (gufo-35b / gufo-27b / aeon), waits with jittered exponential backoff before refusing a spawn, and can disable batch fan-out tools so a local 4-way backend is never oversubscribed.",
+    "detail": "docs/DETAIL.md"
+  }
+}

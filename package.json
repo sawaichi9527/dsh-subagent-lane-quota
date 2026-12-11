@@ -1,0 +1,51 @@
+{
+  "name": "dsh-subagent-lane-quota",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Per-model lane quotas for local-compute multi-agent work in DeepSeek Harness: caps live subagents per model lane, waits with jittered exponential backoff before refusing a spawn, and can disable batch fan-out tools.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sawaichi9527/dsh-subagent-lane-quota.git"
+  },
+  "homepage": "https://github.com/sawaichi9527/dsh-subagent-lane-quota#readme",
+  "bugs": {
+    "url": "https://github.com/sawaichi9527/dsh-subagent-lane-quota/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "subagent",
+    "concurrency-limit",
+    "local-llm",
+    "lane-quota"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "tests"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

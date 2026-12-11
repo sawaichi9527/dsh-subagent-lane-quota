@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "本地算力線路配額",
+    "description": "限制每條模型線路（gufo-35b / gufo-27b / aeon）的存活子代理數；額滿時先做抖動退避等待、逾時才拒絕，並可停用 workflow 批次扇出，避免本地 4 併發後端被超額派發。",
+    "detail": "docs/DETAIL.md"
+  }
+}
