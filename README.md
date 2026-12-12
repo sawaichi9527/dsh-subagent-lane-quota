@@ -1,5 +1,7 @@
 # dsh-subagent-lane-quota
 
+[![tests](https://github.com/sawaichi9527/dsh-subagent-lane-quota/actions/workflows/test.yml/badge.svg)](https://github.com/sawaichi9527/dsh-subagent-lane-quota/actions/workflows/test.yml)
+
 Per-model **lane quotas** for subagents in [DeepSeek Harness](https://github.com/deepseek-ai/dsh) (DSH).
 Born from running multi-agent work on a single local machine: a 4-way backend (C4) cannot absorb an
 unbounded number of parallel agents, but DSH's built-in `maxActiveSubagents` is one number per subagent
@@ -97,6 +99,11 @@ Any other language falls back to English through the locale chain (`zh-TW` → `
 node tests/test-lane-quota.mjs   # host logic with a fake ctx/config (17 checks)
 node tests/test-client.mjs       # client registration wiring without a browser (13 checks)
 ```
+
+Both suites run in `.github/workflows/test.yml` on every push to `main` and every pull
+request, on Node 22 and 24. Neither one calls a model or touches DSH: they exercise the
+quota/backoff logic and the client registration against fakes, so they finish in under a
+second.
 
 ## License
 
