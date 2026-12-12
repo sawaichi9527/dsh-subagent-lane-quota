@@ -21,6 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - name: Install the host schema module
+        # index.js resolves @deepseek-ai/schemastery at load; a GitHub runner has no
+        # DSH profile, so fetch the public package the same way the profile would.
+        run: npm install --no-save @deepseek-ai/schemastery@^3.19.0
       - name: Host logic (17 checks)
         run: node tests/test-lane-quota.mjs
       - name: Client wiring (13 checks)
