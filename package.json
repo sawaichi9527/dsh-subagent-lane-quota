@@ -1,6 +1,6 @@
 {
   "name": "dsh-subagent-lane-quota",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Per-model lane quotas for local-compute multi-agent work in DeepSeek Harness: caps live subagents per model lane, waits with jittered exponential backoff before refusing a spawn, and can disable batch fan-out tools.",
   "license": "MIT",
@@ -35,7 +35,8 @@
     "locale/*.json",
     "docs",
     "icon.svg",
-    "tests"
+    "tests",
+    "CHANGELOG.md"
   ],
   "dsh": {
     "bundle": {
